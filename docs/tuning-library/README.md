@@ -24,7 +24,7 @@ from an RX 7900 XT. "Candidate" means not tried here. Nothing here is measured o
 
 | Tweak | Effect | Notes |
 | --- | --- | --- |
-| Frame size cap (`MaxAUSize`) | 4K120: forced keyframes 209-400 KB to about 115 KB, worst receive gap 46-58 ms to 21-26 ms | One or two nominal frames. Smallest port for bursty links. Rubylight now derives it from the send pace (2-8 frames) |
+| Frame size cap (`MaxAUSize`) | Rubylight, 4K120: forced keyframes 209-400 KB to about 115 KB. **Not ported:** no effect under this fork's CBR with HRD, see below | Useful only with VBR latency |
 | Capture copy and colour conversion on D3D12 compute queues | Beside a game: conversion 7.2 to 0.22-0.29 ms, host encode about 21 to 2 ms | Needs per-texture fences and a wait for Desktop Duplication's copy. [Vibepollo #625](https://github.com/Nonary/Vibepollo/issues/625) |
 | Virtual display driver copies on the D3D12 copy engine, AMD realtime GPU priority | 1440p120 at 99% GPU: mean encode 17.9 to 7.3 ms | Realtime priority caused a hang on an earlier driver |
 | Frame push from the virtual display (idd-push) | About 0.9 ms at 120-240 Hz; noise at 60 Hz | Fence ring is its default |
@@ -57,3 +57,18 @@ from an RX 7900 XT. "Candidate" means not tried here. Nothing here is measured o
   HEVC GOPs-per-IDR to 0. Soak new settings for at least 10 minutes.
 - Change one thing at a time and compare average and p99 latency and frame intervals.
 - AV1 is no use to a Switch (no hardware decoder), and RDNA2 cards such as the 6700 XT cannot encode it.
+
+## Frame size cap on the 9070 XT
+
+FFmpeg `hevc_amf`, 720p60 at 20 Mbps, noisy clip, keyframe every 240 frames, ultra-low latency, `speed`.
+The cap was one nominal frame.
+
+| Rate control | Largest frame, no cap | Largest frame, cap |
+| --- | ---: | ---: |
+| CBR, HRD on | 115 KB | 115 KB |
+| CBR, HRD off | 481 KB | 481 KB (later keyframes shrank; the first did not) |
+| VBR latency, HRD on or off | 333 KB | 112 KB |
+
+CBR with HRD and VBR latency with a cap ended up alike (115 and 112 KB, p99 44 and 45 KB). HRD did
+nothing under VBR latency. Under CBR with HRD, caps of one to three frames also changed nothing for H.264
+and AV1 (default usage).
