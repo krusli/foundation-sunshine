@@ -88,8 +88,8 @@ const HOST_DEFAULTS = Object.freeze({
   nvenc_realtime_hags: true, nvenc_split_encode: 'driver_decides', nvenc_manage_driver_settings: true,
   nvenc_latency_over_power: true, nvenc_opengl_vulkan_on_dxgi: true, nvenc_cuda_array_input: false, nvenc_h264_cavlc: false,
   qsv_preset: 'medium', qsv_coder: 'auto', qsv_slow_hevc: false, amd_usage: null, amd_slices_per_frame: 0,
-  amd_avcodec_compat: false, amd_rc: null, amd_enforce_hrd: null, amd_vpe: false, amd_qvbr_quality: 23, amd_quality: null,
-  amd_preanalysis: null, amd_vbaq: null, amd_coder: 'auto', amd_hevc_gop_size: -1, amd_high_motion_qb: null,
+  amd_avcodec_compat: false, amd_rc: null, amd_enforce_hrd: true, amd_vpe: false, amd_qvbr_quality: 23, amd_quality: null,
+  amd_preanalysis: null, amd_vbaq: null, amd_coder: 'auto', amd_hevc_gop_size: 0, amd_high_motion_qb: null,
   amd_lowlatency_mode: null, amd_multi_hw_instance: null, amd_input_queue_size: null, amd_av1_latency_mode: null,
   vt_coder: 'auto', vt_software: 'auto', vt_realtime: true, sw_preset: 'superfast', sw_tune: 'zerolatency', min_threads: 2,
   input_activity_boost: true, input_activity_boost_fps: 60, input_activity_boost_window_ms: 150, downscaling_quality: 'balanced',
@@ -140,7 +140,7 @@ test('host-default table is anchored to the current C++ defaults', () => {
   assert.match(CONFIG_CPP, /"fullscreen",\s*\/\/ pin_prompt/)
   assert.match(CONFIG_CPP, /qsv::medium,\s*\/\/ preset/)
   assert.match(CONFIG_CPP, /"superfast"s,\s*\/\/ preset/)
-  assert.match(CONFIG_CPP, /std::nullopt,\s*\/\/ enforce_hrd/)
+  assert.match(CONFIG_CPP, /1,\s*\/\/ enforce_hrd/)
   assert.match(AMF_HEADER, /std::optional<bool> high_motion_quality_boost_enable;/)
 })
 

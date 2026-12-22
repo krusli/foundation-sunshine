@@ -18,8 +18,8 @@ const gopCheck = (value) => (Number.isInteger(Number(value)) && Number(value) >=
 const hevcGopMode = computed({
   get() {
     const value = props.config.amd_hevc_gop_size
-    if (value === undefined || String(value) === '-1') return 'driver'
-    return String(value) === '0' ? 'on-demand' : 'fixed'
+    if (value === undefined || String(value) === '0') return 'on-demand'
+    return String(value) === '-1' ? 'driver' : 'fixed'
   },
   set(mode) {
     props.config.amd_hevc_gop_size = mode === 'driver' ? -1 : mode === 'on-demand' ? 0 : 60
@@ -36,7 +36,7 @@ const resetAdvanced = () => {
   settings.amd_multi_hw_instance = ''
   settings.amd_input_queue_size = ''
   settings.amd_av1_latency_mode = ''
-  settings.amd_hevc_gop_size = -1
+  settings.amd_hevc_gop_size = 0
 }
 
 const driver = computed(() => ({ value: '', label: t('config.amd_driver_default') }))
@@ -50,6 +50,7 @@ const rateControl = computed(() => [driver.value, ...keyedOptions(t, [
 ])])
 // "driver default", enabled, disabled
 const tri = computed(() => [driver.value, ...keyedOptions(t, [['enabled', '_common.enabled'], ['disabled', '_common.disabled']])])
+const onOff = computed(() => keyedOptions(t, [['enabled', '_common.enabled'], ['disabled', '_common.disabled']]))
 const quality = computed(() => [driver.value, ...keyedOptions(t, [['speed', 'config.amd_quality_speed'], ['balanced', 'config.amd_quality_balanced'], ['quality', 'config.amd_quality_quality']])])
 const coders = computed(() => keyedOptions(t, [['auto', 'config.coder_auto'], ['cabac', 'config.coder_cabac'], ['cavlc', 'config.coder_cavlc']]))
 const slices = computed(() => [{ value: '0', label: t('config.amd_slices_per_frame_auto') }, ...['1', '2', '3', '4'].map((n) => ({ value: n, label: n }))])
@@ -70,7 +71,7 @@ const av1Latency = computed(() => [driver.value, ...keyedOptions(t, [['1', 'conf
   <MSection :title="$t('config.amd_rc_group')">
     <MGroup>
       <CfgExpert control="seg" :config="config" k="amd_rc" :options="rateControl" />
-      <CfgExpert control="seg" :config="config" k="amd_enforce_hrd" :options="tri" def="" />
+      <CfgExpert control="seg" :config="config" k="amd_enforce_hrd" :options="onOff" def="enabled" />
       <MSliderItem v-if="config.amd_rc === 'qvbr'" v-model="qvbrQuality" data-cfg="amd_qvbr_quality" :title="$t('config.amd_qvbr_quality')" :info="$t('config.amd_qvbr_quality_desc')" :min="1" :max="51" :step="1" :decimals="0" size="m" icon-start="remove" icon-end="add" />
     </MGroup>
   </MSection>

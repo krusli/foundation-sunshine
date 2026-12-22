@@ -215,7 +215,7 @@ const DEFAULT_TABS = [
         options: {
           amd_usage: '',
           amd_rc: '',
-          amd_enforce_hrd: '',
+          amd_enforce_hrd: 'enabled',
           amd_quality: '',
           amd_preanalysis: '',
           amd_vbaq: '',
@@ -224,7 +224,7 @@ const DEFAULT_TABS = [
           amd_qvbr_quality: 23,
           amd_avcodec_compat: 'disabled',
           amd_vpe: 'disabled',
-          amd_hevc_gop_size: -1,
+          amd_hevc_gop_size: 0,
           // AMF advanced (driver workarounds): empty string = driver default
           // (FFmpeg-aligned). Users can override per-property if troubleshooting
           // freezes or tuning latency. See issue #666 (RDNA4 26.5.x).
@@ -518,7 +518,7 @@ export function useConfig() {
     const { platform: _, status, version, usb_forwarding_config_version, ...configData } = data
     configData.amd_avcodec_compat = normalizeEnabledDisabledValue(configData.amd_avcodec_compat)
     configData.amd_vpe = normalizeEnabledDisabledValue(configData.amd_vpe)
-    configData.amd_hevc_gop_size = parseHevcGopSize(configData.amd_hevc_gop_size) ?? -1
+    configData.amd_hevc_gop_size = parseHevcGopSize(configData.amd_hevc_gop_size) ?? 0
     configData.dynamic_resolution_follow_display = normalizeEnabledDisabledValue(configData.dynamic_resolution_follow_display)
     configData.fec_auto = normalizeEnabledDisabledValue(configData.fec_auto)
     configData.mat_live = normalizeEnabledDisabledValue(configData.mat_live)
@@ -724,7 +724,7 @@ export function useConfig() {
     saveError.value = ''
     validationError.value = validateListenerSettings(config.value)
     if (validationError.value) return false
-    if (parseHevcGopSize(config.value.amd_hevc_gop_size ?? -1) === undefined) {
+    if (parseHevcGopSize(config.value.amd_hevc_gop_size ?? 0) === undefined) {
       validationError.value = 'config.amd_hevc_gop_size_desc'
       return false
     }

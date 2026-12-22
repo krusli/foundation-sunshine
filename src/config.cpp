@@ -532,7 +532,7 @@ namespace config {
       std::nullopt,  // rate control (h264): driver/AMF default, matching FFmpeg amfenc
       std::nullopt,  // rate control (hevc): driver/AMF default, matching FFmpeg amfenc
       std::nullopt,  // rate control (av1): driver/AMF default, matching FFmpeg amfenc
-      std::nullopt,  // enforce_hrd: unset by default, matching FFmpeg amfenc
+      1,  // enforce_hrd: on, so AMD keeps to the bitrate and frame budget a live stream needs
       std::nullopt,  // quality (h264): driver default, matching FFmpeg amfenc
       std::nullopt,  // quality (hevc): driver default, matching FFmpeg amfenc
       std::nullopt,  // quality (av1): driver default, matching FFmpeg amfenc
@@ -543,7 +543,7 @@ namespace config {
       0,  // ltr_frames
       0,  // slices_per_frame
       false,  // avcodec_compat: keep clean standalone AMF path by default
-      -1,  // hevc_gop_size: leave periodic refresh to the driver
+      0,  // hevc_gop_size: keyframes on demand, like the H.264 and AV1 paths
     },  // amd
 
     {

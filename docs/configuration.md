@@ -3065,9 +3065,10 @@ and restore the shader path; the configuration switch remains enabled for the ne
 ### [amd_hevc_gop_size](https://localhost:47990/config/#amd_hevc_gop_size)
 
 Windows AMF HEVC keyframe interval, available under AMD AMF advanced settings.
-The default `-1` leaves `HEVC_GOP_SIZE` unset so the driver selects its interval.
-`0` disables periodic refresh while preserving client-requested IDRs; `1`–`1000`
-sets a fixed interval in frames. Setting `60` restores the previous periodic
+The default `0` disables periodic refresh while preserving client-requested IDRs,
+matching the H.264 and AV1 paths. `-1` leaves `HEVC_GOP_SIZE` unset so the driver
+selects its interval (240 frames on an RX 9070 XT); `1`–`1000` sets a fixed
+interval in frames. Setting `60` restores the previous periodic
 refresh policy. The same option applies to the standalone and AVCodec-compatible
 AMF paths. Apply settings and start a new stream for changes to take effect.
 
@@ -3134,7 +3135,7 @@ the affected hardware.
     <tr>
         <td>Default</td>
         <td colspan="2">@code{}
-            disabled
+            enabled
             @endcode</td>
     </tr>
     <tr>
