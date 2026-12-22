@@ -17,7 +17,7 @@ from an RX 7900 XT. "Candidate" means not tried here. Nothing here is measured o
 | `amd_enforce_hrd = enabled` | Keeps to bitrate and one-frame buffer | 9070 XT, FFmpeg, 720p60 CBR 20 Mbps, noisy clip: 35.6 to 19.9 Mbps, p99 inter frame 251 to 45 KB, largest keyframe 491 to 117 KB. Calm clip: much smaller gap. Fractal clip: about 0.5-0.8 dB lower PSNR with 6-7% fewer bits. Rubylight saw no change under VBR latency on a 7900 XT | Default in `fix/amf-latency-defaults` |
 | `amd_hevc_gop_size = 0` | No periodic HEVC keyframes | Driver default on 9070 XT is one every 240 frames. Rubylight does the same | Default in `fix/amf-latency-defaults` |
 | `amd_quality = speed` | Faster encode | 9070 XT 1080p: speed about equal to balanced; `quality` up to 1.8x slower | Candidate on 6700 XT |
-| `amd_usage = ultralowlatency` | Driver low-latency path | Rubylight's default. Forcing low-latency under other usages saved about 0.4 ms (HEVC) and 1.3 ms (AV1). Foundation leaves usage unset | Candidate. Watch for freezes (see Risks) |
+| `amd_usage = ultralowlatency` | Driver low-latency path | Rubylight's default. Forcing low-latency under other usages saved about 0.4 ms (HEVC) and 1.3 ms (AV1). Foundation leaves usage unset | Candidate. In a 10 minute 9070 XT soak with HRD (720p60, 10 Mbps, HEVC and H.264) there was no freeze, but both averaged about 12 Mbps, so check the bitrate. Watch for freezes (see Risks) |
 | `amd_rc = cbr` with HRD | Stops huge frames on still screens | Foundation [#1098](https://github.com/AlkaidLab/foundation-sunshine/issues/1098), 9070 XT user report. Foundation's automatic choice is already CBR | No action |
 
 ## Code changes worth porting
