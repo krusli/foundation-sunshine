@@ -40,7 +40,7 @@ const resetAdvanced = () => {
 }
 
 const driver = computed(() => ({ value: '', label: t('config.amd_driver_default') }))
-const usage = computed(() => [driver.value, ...keyedOptions(t, [
+const usage = computed(() => [...keyedOptions(t, [
   ['transcoding', 'config.amd_usage_transcoding'], ['webcam', 'config.amd_usage_webcam'], ['lowlatency_high_quality', 'config.amd_usage_lowlatency_high_quality'],
   ['lowlatency', 'config.amd_usage_lowlatency'], ['ultralowlatency', 'config.amd_usage_ultralowlatency'],
 ])])
@@ -61,7 +61,7 @@ const av1Latency = computed(() => [driver.value, ...keyedOptions(t, [['1', 'conf
 <template>
   <MSection :title="$t('tabs.advanced')">
     <MGroup>
-      <CfgExpert control="seg" :config="config" k="amd_usage" :options="usage" />
+      <CfgExpert control="seg" :config="config" k="amd_usage" :options="usage" def="ultralowlatency" />
       <CfgExpert control="seg" v-if="platform === 'windows'" :config="config" k="amd_slices_per_frame" :options="slices" def="0" />
       <CfgExpert control="switch" v-if="platform === 'windows'" :config="config" k="amd_avcodec_compat" def="disabled" />
       <CfgExpert control="switch" v-if="platform === 'windows'" :config="config" k="amd_vpe" def="disabled" />

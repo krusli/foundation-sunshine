@@ -526,9 +526,9 @@ namespace config {
     },  // qsv
 
     {
-      std::nullopt,  // usage (h264): driver default, matching FFmpeg amfenc
-      std::nullopt,  // usage (hevc): driver default, matching FFmpeg amfenc
-      std::nullopt,  // usage (av1): driver default, matching FFmpeg amfenc
+      (int) amd::usage_h264_e::ultralowlatency,  // usage (h264): tuned for live streaming
+      (int) amd::usage_hevc_e::ultralowlatency,  // usage (hevc): tuned for live streaming
+      (int) amd::usage_av1_e::ultralowlatency,  // usage (av1): tuned for live streaming
       std::nullopt,  // rate control (h264): driver/AMF default, matching FFmpeg amfenc
       std::nullopt,  // rate control (hevc): driver/AMF default, matching FFmpeg amfenc
       std::nullopt,  // rate control (av1): driver/AMF default, matching FFmpeg amfenc

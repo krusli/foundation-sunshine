@@ -213,7 +213,7 @@ const DEFAULT_TABS = [
         id: 'amd',
         name: 'AMD AMF Encoder',
         options: {
-          amd_usage: '',
+          amd_usage: 'ultralowlatency',
           amd_rc: '',
           amd_enforce_hrd: 'enabled',
           amd_quality: '',

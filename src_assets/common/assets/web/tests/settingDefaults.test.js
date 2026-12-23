@@ -87,7 +87,7 @@ const HOST_DEFAULTS = Object.freeze({
   nvenc_spatial_aq: true, nvenc_rate_control: 'cbr', nvenc_target_quality: 0, nvenc_vbv_increase: 0,
   nvenc_realtime_hags: true, nvenc_split_encode: 'driver_decides', nvenc_manage_driver_settings: true,
   nvenc_latency_over_power: true, nvenc_opengl_vulkan_on_dxgi: true, nvenc_cuda_array_input: false, nvenc_h264_cavlc: false,
-  qsv_preset: 'medium', qsv_coder: 'auto', qsv_slow_hevc: false, amd_usage: null, amd_slices_per_frame: 0,
+  qsv_preset: 'medium', qsv_coder: 'auto', qsv_slow_hevc: false, amd_usage: 'ultralowlatency', amd_slices_per_frame: 0,
   amd_avcodec_compat: false, amd_rc: null, amd_enforce_hrd: true, amd_vpe: false, amd_qvbr_quality: 23, amd_quality: null,
   amd_preanalysis: null, amd_vbaq: null, amd_coder: 'auto', amd_hevc_gop_size: 0, amd_high_motion_qb: null,
   amd_lowlatency_mode: null, amd_multi_hw_instance: null, amd_input_queue_size: null, amd_av1_latency_mode: null,
